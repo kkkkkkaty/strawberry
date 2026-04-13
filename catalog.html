@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SilverStrawberry - Каталог</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="catalog.html">Каталог</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Каталог косметики</h1>
+        
+        
+        <div class="filter-section">
+            <h3>Фильтр по категориям:</h3>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="all">Все</button>
+                <button class="filter-btn" data-category="eyes">Для глаз</button>
+                <button class="filter-btn" data-category="lips">Для губ</button>
+            </div>
+        </div>
+        
+       
+        <div class="catalog_grid">
+           
+        </div>
+        
+        
+        <div class="cart-section">
+            <h2>Моя корзина</h2>
+            <div id="cart-items" class="cart-items">
+                <p class="empty-cart-message">Корзина пуста</p>
+            </div>
+            <div class="cart-total" id="cart-total">Итого: 0 ₽</div>
+            <div class="cart-buttons">
+                <button id="clear-cart-btn" class="btn clear-btn">Очистить корзину</button>
+                <button id="checkout-btn" class="btn checkout-btn">Оплатить</button>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>&copy; 2026 Серебряная клубничка. Все права защищены.</p>
+    </footer>
+    
+    <script src="js/script.js"></script>
+</body>
+</html>
