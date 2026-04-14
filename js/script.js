@@ -26,7 +26,19 @@ const products = [
    
 ];
 
-let cart = [];
+let cart = []; 
+
+const saveCartToLocalStorage = () => {
+    localStorage.setItem("cart", JSON.stringify(cart));
+};
+
+const loadCartFromLocalStorage = () => {
+    const savedCart = localStorage.getItem("cart");
+    if (savedCart) {
+        cart = JSON.parse(savedCart);
+        renderCart();
+    }
+};
 
 const catalogGrid = document.querySelector('.catalog_grid');
 const cartItemsEl = document.getElementById('cart-items');
@@ -73,6 +85,7 @@ const addToCart = (productId) => {
     if (product) {
         cart.push(product);
         renderCart();
+        saveCartToLocalStorage();
         showNotification(`${product.name} добавлен в корзину`);
     }
 };
@@ -81,6 +94,7 @@ const removeFromCart = (index) => {
     const removedItem = cart[index];
     cart.splice(index, 1);
     renderCart();
+    saveCartToLocalStorage();
     showNotification(`${removedItem.name} удалён из корзины`);
 };
 
@@ -125,6 +139,7 @@ const clearCart = () => {
     }
     cart = [];
     renderCart();
+    saveCartToLocalStorage();
     showNotification('Корзина очищена');
 };
 
@@ -136,6 +151,7 @@ const checkout = () => {
         alert(`Покупка прошла успешно!\nСписано: ${total.toLocaleString()} ₽\nСпасибо за покупку!`);
         cart = [];
         renderCart();
+        saveCartToLocalStorage();
     }
 };
 
@@ -159,6 +175,7 @@ const setupFilter = () => {
 };
 
 const init = () => {
+    loadCartFromLocalStorage();
     renderProducts('all');
     setupFilter();
     
